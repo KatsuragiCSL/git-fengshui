@@ -1,0 +1,47 @@
+name: "git-fengshui"
+description: "Audit your repository's Five Elements balance, HEAD commit SHA-1 omen, and engineering Almanac."
+branding:
+  icon: "compass"
+  color: "red"
+
+inputs:
+  lang:
+    description: "Output language: 'en' (English) or 'zh' (Traditional Chinese / Cantonese)"
+    required: false
+    default: "en"
+  strict:
+    description: "Fail the workflow if HEAD commit hash is Ominous or Cursed ('true' or 'false')"
+    required: false
+    default: "false"
+  markdown:
+    description: "Emit Markdown PR summary table ('true' or 'false')"
+    required: false
+    default: "true"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run git-fengshui audit
+      shell: bash
+      env:
+        PYTHONPATH: "${{ github.action_path }}"
+        INPUT_LANG: "${{ inputs.lang }}"
+        INPUT_STRICT: "${{ inputs.strict }}"
+        INPUT_MARKDOWN: "${{ inputs.markdown }}"
+      run: |
+        ARGS=(audit --repo . --lang "$INPUT_LANG")
+        if [ "$INPUT_MARKDOWN" = "true" ]; then
+          ARGS+=(--markdown)
+        fi
+        if [ "$INPUT_STRICT" = "true" ]; then
+          ARGS+=(--strict)
+        fi
+        set +e
+        OUTPUT=$(python3 -m git_fengshui "${ARGS[@]}")
+        STATUS=$?
+        set -e
+        echo "$OUTPUT"
+        if [ -n "${GITHUB_STEP_SUMMARY:-}" ] && [ "$INPUT_MARKDOWN" = "true" ]; then
+          echo "$OUTPUT" >> "$GITHUB_STEP_SUMMARY"
+        fi
+        exit "$STATUS"
