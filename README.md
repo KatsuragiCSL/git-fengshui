@@ -11,6 +11,10 @@
 
 > *99.999% uptime does not come from unit tests alone. It comes from harmonious Five Elements, an auspicious commit hash, and respecting ancient Friday deployment bans.*
 
+<p align="center">
+  <img src="assets/demo.png" alt="git-fengshui terminal demo showing Five Elements balance, Friday Almanac warning, and real 888 SHA-1 commit mining" width="820" />
+</p>
+
 `git-fengshui` is a zero-dependency Python CLI & GitHub Action that audits the geomantic health of any Git repository and **actually mines valid, `git fsck`-clean SHA-1 commit hashes** starting with lucky prefixes (`888`, `168`, `666`) free of ominous `4`s.
 
 *(Check the commit history of this very repository — even our commits are blessed with `888...`.)*

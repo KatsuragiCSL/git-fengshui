@@ -11,6 +11,10 @@
 
 > *Production 穩定唔係單靠 Unit Test，仲要講五行平衡、Commit 卦象大吉，同埋遵守逢星期五忌部署嘅古訓。*
 
+<p align="center">
+  <img src="assets/demo.png" alt="git-fengshui 終端機示範截圖" width="820" />
+</p>
+
 ## 安裝
 
 零安裝一行即試：
